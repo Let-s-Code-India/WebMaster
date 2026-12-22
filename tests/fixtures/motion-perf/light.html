@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>light</title>
+<style>body{margin:0;background:#14120f;color:#f4ecde;font:20px Georgia}
+.row{height:70px;margin:8px 20px;background:#3a2d24;position:relative;overflow:hidden}
+.m{position:absolute;top:0;left:0;width:60px;height:70px;background:#e56452;will-change:transform;animation:slide 1.2s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(900px)}}
+@media (prefers-reduced-motion: reduce){.m{animation:none}}</style>
+<h1 style="margin:20px">Light</h1>
+<script>for(let i=0;i<60;i++){document.body.insertAdjacentHTML('beforeend','<div class=row><div class=m style="animation-delay:-'+(i*0.05)+'s"></div></div>')}</script>

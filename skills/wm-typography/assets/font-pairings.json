@@ -1,0 +1,189 @@
+{
+ "license_note": "All families listed are published on Google Fonts under open licenses (mostly SIL OFL). Verify the licence of each family before commercial use and self-host WOFF2 files.",
+ "rule": "Choose a pairing from product personality, then test it with the real headline and body copy at real sizes. Do not default to Inter, Geist or Space Grotesk without a reason that you can state.",
+ "pairings": [
+  {
+   "id": "fraunces-instrument",
+   "name": "Fraunces + Instrument Sans",
+   "display": "Fraunces",
+   "body": "Instrument Sans",
+   "mono": null,
+   "tone": "warm, editorial, confident",
+   "best_for": "restaurants, studios, publications, boutique commerce",
+   "note": "Use Fraunces at large sizes only; body in Instrument Sans at 16-18px.",
+   "avoid_when": "dense data UIs"
+  },
+  {
+   "id": "newsreader-public",
+   "name": "Newsreader + Public Sans",
+   "display": "Newsreader",
+   "body": "Public Sans",
+   "mono": null,
+   "tone": "literate, civic, trustworthy",
+   "best_for": "journalism, education, nonprofits, documentation with personality",
+   "note": "Newsreader works for long reading as well as headings.",
+   "avoid_when": "hyper-modern product launches"
+  },
+  {
+   "id": "youngserif-hanken",
+   "name": "Young Serif + Hanken Grotesk",
+   "display": "Young Serif",
+   "body": "Hanken Grotesk",
+   "mono": null,
+   "tone": "friendly, handmade, approachable",
+   "best_for": "food, family brands, community projects, wellness",
+   "note": "Single weight display; keep headlines short.",
+   "avoid_when": "financial or legal tone"
+  },
+  {
+   "id": "bricolage-sourcesans",
+   "name": "Bricolage Grotesque + Source Sans 3",
+   "display": "Bricolage Grotesque",
+   "body": "Source Sans 3",
+   "mono": null,
+   "tone": "characterful, contemporary, a little quirky",
+   "best_for": "agencies, portfolios, creative tools",
+   "note": "Bricolage has strong personality; keep body neutral.",
+   "avoid_when": "conservative institutions"
+  },
+  {
+   "id": "dmserif-dmsans",
+   "name": "DM Serif Display + DM Sans",
+   "display": "DM Serif Display",
+   "body": "DM Sans",
+   "mono": null,
+   "tone": "polished, classic-modern",
+   "best_for": "hospitality, real estate, beauty, consumer brands",
+   "note": "Pairs by shared geometry; safe and elegant.",
+   "avoid_when": "technical documentation"
+  },
+  {
+   "id": "plex-system",
+   "name": "IBM Plex Serif + IBM Plex Sans + IBM Plex Mono",
+   "display": "IBM Plex Serif",
+   "body": "IBM Plex Sans",
+   "mono": "IBM Plex Mono",
+   "tone": "engineered, neutral, documentation-ready",
+   "best_for": "developer products, research, B2B, dashboards",
+   "note": "One superfamily gives three voices with consistent metrics.",
+   "avoid_when": "luxury or playful brands"
+  },
+  {
+   "id": "gloock-archivo",
+   "name": "Gloock + Archivo",
+   "display": "Gloock",
+   "body": "Archivo",
+   "mono": null,
+   "tone": "dramatic, high-contrast, poster-like",
+   "best_for": "fashion, events, editorial landing pages",
+   "note": "Gloock for display only; Archivo for everything else.",
+   "avoid_when": "small UI text"
+  },
+  {
+   "id": "syne-manrope",
+   "name": "Syne + Manrope",
+   "display": "Syne",
+   "body": "Manrope",
+   "mono": null,
+   "tone": "experimental, art-directed, bold",
+   "best_for": "creative studios, galleries, music, motion-heavy sites",
+   "note": "Syne headlines shine with tight tracking and generous whitespace.",
+   "avoid_when": "accessibility-critical long reading"
+  },
+  {
+   "id": "playfair-sourcesans",
+   "name": "Playfair Display + Source Sans 3",
+   "display": "Playfair Display",
+   "body": "Source Sans 3",
+   "mono": null,
+   "tone": "classic editorial, formal",
+   "best_for": "law, heritage, luxury, magazines",
+   "note": "Familiar choice: set it with unusual scale and spacing so it does not read as default.",
+   "avoid_when": "tech startups"
+  },
+  {
+   "id": "epilogue-sourceserif",
+   "name": "Epilogue + Source Serif 4",
+   "display": "Epilogue",
+   "body": "Source Serif 4",
+   "mono": null,
+   "tone": "modern headline, readable serif body",
+   "best_for": "blogs, newsletters, knowledge products",
+   "note": "Serif body gives long reads a calm rhythm.",
+   "avoid_when": "dashboard UIs"
+  },
+  {
+   "id": "familjen-ibmplexmono",
+   "name": "Familjen Grotesk + IBM Plex Mono",
+   "display": "Familjen Grotesk",
+   "body": "IBM Plex Mono",
+   "mono": "IBM Plex Mono",
+   "tone": "quirky-technical, hacker-friendly but refined",
+   "best_for": "developer tools, indie products, technical portfolios",
+   "note": "Use mono for labels, code and numerals; keep paragraphs in the grotesk.",
+   "avoid_when": "traditional commerce"
+  },
+  {
+   "id": "unbounded-figtree",
+   "name": "Unbounded + Figtree",
+   "display": "Unbounded",
+   "body": "Figtree",
+   "mono": null,
+   "tone": "bold, rounded-futuristic, youthful",
+   "best_for": "web3-free tech brands, gaming, events, music",
+   "note": "Unbounded is wide: reserve it for one or two lines per screen.",
+   "avoid_when": "long headings"
+  },
+  {
+   "id": "bigshoulders-albert",
+   "name": "Big Shoulders Display + Albert Sans",
+   "display": "Big Shoulders Display",
+   "body": "Albert Sans",
+   "mono": null,
+   "tone": "industrial, athletic, urban",
+   "best_for": "sports, logistics, construction, fitness",
+   "note": "Condensed display with a neutral body keeps density manageable.",
+   "avoid_when": "soft or luxury tones"
+  },
+  {
+   "id": "cormorant-hanken",
+   "name": "Cormorant Garamond + Hanken Grotesk",
+   "display": "Cormorant Garamond",
+   "body": "Hanken Grotesk",
+   "mono": null,
+   "tone": "refined, airy, high-end",
+   "best_for": "jewelry, weddings, spas, fine dining",
+   "note": "Cormorant is delicate: never below 24px, and avoid light weights on photos.",
+   "avoid_when": "small screens at low sizes"
+  },
+  {
+   "id": "eczar-hind",
+   "name": "Eczar + Hind (Latin + Devanagari)",
+   "display": "Eczar",
+   "body": "Hind",
+   "mono": null,
+   "tone": "bilingual-ready, sturdy, editorial",
+   "best_for": "Indian brands needing Latin and Devanagari together",
+   "note": "Both families cover Devanagari; check the glyph set for the weights you load.",
+   "avoid_when": "when only Latin is needed and a lighter look is wanted"
+  }
+ ],
+ "multi_script": {
+  "devanagari": [
+   "Eczar",
+   "Hind",
+   "Mukta",
+   "Tiro Devanagari Hindi",
+   "Noto Sans Devanagari",
+   "Noto Serif Devanagari",
+   "Martel",
+   "Yatra One"
+  ],
+  "guidance": "Devanagari needs larger line-height (about 1.6-1.8) than Latin; test conjuncts and matras for clipping; keep font-size at or above 16px for body."
+ },
+ "fallback_stacks": {
+  "sans": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  "serif": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif",
+  "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+ }
+}
