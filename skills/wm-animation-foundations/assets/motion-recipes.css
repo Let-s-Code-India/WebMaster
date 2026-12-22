@@ -1,0 +1,63 @@
+/* Web Master motion recipes (CSS). Pair with motion-recipes.js.
+   Put <script>document.documentElement.classList.add('js')</script> in <head> so content never stays hidden without JS. */
+
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 140ms;   /* hover, press */
+  --dur-ui: 260ms;      /* menus, toggles */
+  --dur-section: 640ms; /* reveals */
+}
+
+/* Scroll reveal (transform + opacity only) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur-section) var(--ease-out) calc(var(--i, 0) * var(--stagger, 60ms)),
+    transform var(--dur-section) var(--ease-out) calc(var(--i, 0) * var(--stagger, 60ms));
+}
+.js [data-reveal].is-revealed { opacity: 1; transform: none; }
+
+/* Accordion height without animating height: grid rows 0fr -> 1fr */
+.acc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-ui) var(--ease-out); }
+.acc[data-open="true"] { grid-template-rows: 1fr; }
+.acc > .acc-inner { overflow: hidden; min-height: 0; }
+
+/* Line mask reveal for headlines: wrap each line as <span class="line"><span>text</span></span> */
+.line { display: block; overflow: clip; }
+.line > span { display: block; transform: translateY(105%); transition: transform var(--dur-section) var(--ease-out) calc(var(--i, 0) * 70ms); }
+.is-revealed .line > span, .line.is-revealed > span { transform: none; }
+
+/* Marquee: duplicate the track content once; pause on hover and under reduced motion */
+.marquee { overflow: clip; }
+.marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Underline-offset link hover (role-specific, not scale/lift) */
+.link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; transition: text-underline-offset var(--dur-micro) var(--ease-out); }
+.link:hover { text-underline-offset: 0.4em; }
+
+/* Press feedback for buttons */
+.btn { transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:active { transform: translateY(1px); }
+
+/* Entry animation from display:none using @starting-style (progressive enhancement) */
+.pop { transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), display var(--dur-ui) allow-discrete; }
+@starting-style { .pop { opacity: 0; transform: translateY(8px); } }
+
+/* Scroll-driven progress bar with a safe fallback */
+@supports (animation-timeline: scroll()) {
+  .progress { transform-origin: left; animation: grow linear both; animation-timeline: scroll(root block); }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* Reduced motion: keep information, remove movement */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .line > span { transform: none; transition: none; }
+  .marquee-track { animation: none; }
+  .btn:active { transform: none; }
+}

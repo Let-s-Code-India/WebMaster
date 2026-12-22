@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Web Master scene template</title>
+<!-- Contract: every pixel is a pure function of time t. render_video.py calls window.__wmSeek(t).
+     No Date.now(), no unseeded Math.random(), no network, no autoplay media.
+     Design loops by making the scene periodic: state(t) === state(t + DURATION). -->
+<style>
+  :root { --bg:#14120f; --ink:#f4ecde; --brand:#e56452; --accent:#5ba09f; }
+  html,body { margin:0; width:100%; height:100%; overflow:hidden; background:var(--bg); }
+  #stage { position:relative; width:100vw; height:100vh; overflow:hidden; font-family:Georgia,'Times New Roman',serif; color:var(--ink); }
+  .title { position:absolute; left:8vw; top:34vh; font-size:9vw; line-height:1; letter-spacing:-0.02em; margin:0; }
+  .rule { position:absolute; left:8vw; top:62vh; height:0.5vh; width:40vw; background:var(--brand); transform-origin:left center; }
+  .orb { position:absolute; border-radius:50%; will-change:transform; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 class="title" id="title">Studio name</h1>
+  <div class="rule" id="rule"></div>
+  <div class="orb" id="o1" style="width:22vw;height:22vw;right:8vw;top:20vh;background:var(--brand)"></div>
+  <div class="orb" id="o2" style="width:9vw;height:9vw;right:26vw;top:58vh;background:var(--accent)"></div>
+</div>
+<script>
+  const DURATION = 6;                       // seconds; loop length
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const $ = (id) => document.getElementById(id);
+  const TAU = Math.PI * 2;
+
+  window.__wmSeek = function (t) {
+    const p = (t % DURATION) / DURATION;           // 0..1 looping progress
+    // Beat 1 (0.00-0.25): title rises in. Beat 2: rule draws. Beat 3: orbs drift on closed paths (periodic).
+    const a = easeOut(clamp(p / 0.25));
+    $('title').style.transform = `translateY(${(1 - a) * 40}px)`;
+    $('title').style.opacity = a;
+    const r = easeInOut(clamp((p - 0.15) / 0.25));
+    $('rule').style.transform = `scaleX(${r})`;
+    $('o1').style.transform = `translate(${Math.sin(p * TAU) * 30}px, ${Math.cos(p * TAU) * 20}px)`;
+    $('o2').style.transform = `translate(${Math.cos(p * TAU) * 24}px, ${Math.sin(p * TAU * 2) * 16}px)`;
+  };
+  window.__wmReady = true;
+  window.__wmSeek(0);
+</script>
+</body>
+</html>
