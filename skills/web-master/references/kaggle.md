@@ -39,6 +39,8 @@ python3 <web-master folder>/scripts/kaggle_job.py --user NAME --title hero-video
 - With the command line: `kaggle kernels push -p kaggle-job`, then `kaggle kernels status NAME/hero-video`, then `kaggle kernels output NAME/hero-video -p kaggle-out`.
 - With neither: give the person `job.py`, ask them to make a new notebook, paste it, turn internet on and choose Save Version.
 
+Long videos are rendered in parts inside the job (see `references/batching.md`).
+
 The scene must be self-contained (fonts and images embedded), because only the HTML file travels. For footage or large assets, the person uploads them as a private Kaggle Dataset.
 
 Voice-over uses Kokoro-82M (Apache-licensed weights, `af_heart` voice by default). Match the script to the video length, about two to three words per second, then listen once and add WebVTT captions.

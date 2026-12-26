@@ -39,6 +39,17 @@ def check(name, cond, detail="", needs=None):
 # ---- every file address in the skills resolves
 r = run([os.path.join(ROOT, "tools", "check_paths.py")])
 check("paths: every file address in the skills resolves", r.returncode == 0, r.stdout[-600:])
+# ---- batches: progress survives a stop, and a second run renders nothing again
+_b = tempfile.mkdtemp(); cp = f"{S}/web-master/scripts/checkpoint.py"
+run([cp, "init", "demo", "one", "two"], cwd=_b); run([cp, "done", "1"], cwd=_b)
+r = run([cp, "status"], cwd=_b)
+check("checkpoint: resumes at the first unfinished step", "NEXT: step 2" in r.stdout, r.stdout + r.stderr)
+open(f"{_b}/s.html", "w").write("<body style='background:#123'><script>window.__wmSeek=t=>{document.body.style.opacity=0.5+t/4}</script>")
+vb = [f"{S}/web-master/scripts/video_batch.py", "--html", f"{_b}/s.html", "--duration", "1", "--part", "0.5", "--fps", "8", "--width", "320", "--height", "180", "--out", f"{_b}/v"]
+r1 = run(vb + ["--time-limit", "0.01"]) if BROWSER and FFMPEG else None
+r2 = run(vb) if r1 else None
+r3 = run(vb) if r1 else None
+check("video_batch: stops, resumes, joins, never re-renders", bool(r1) and r1.returncode == 3 and r2.returncode == 0 and "part 1/" not in r2.stdout and r3.returncode == 0 and "done" not in r3.stdout, (r2.stdout + r2.stderr)[-500:] if r2 else "", needs="ffmpeg")
 # ---- kaggle job: build one and run it here without installing anything
 _k = tempfile.mkdtemp()
 open(f"{_k}/s.html", "w").write("<body style='margin:0;background:#123'><script>window.__wmSeek=t=>{document.body.style.opacity=0.5+t/2}</script>")

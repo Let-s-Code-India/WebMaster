@@ -9,6 +9,8 @@ description: Produces original website imagery with code so pages are never text
 
 Most generated sites are text because images feel hard. In code they are not: SVG is a text format, a browser renders it, and scripts measure it. This skill makes original, brand-consistent imagery a normal part of every build.
 
+Make many images a few at a time and record progress as in `../web-master/references/batching.md`.
+
 For large image batches or GPU image work, see `../web-master/references/kaggle.md`.
 
 ## Operating contract

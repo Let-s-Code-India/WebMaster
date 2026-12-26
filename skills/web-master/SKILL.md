@@ -63,6 +63,10 @@ Load only what the task needs. Read each chosen skill's `SKILL.md` fully before 
 
 Combine rows when the request spans several. If nothing fits, use `wm-discovery-and-prd` and decide from its output.
 
+## Long jobs: always in batches
+
+Start by running `scripts/checkpoint.py status`. Split anything long into small pieces, record each as it is finished, and continue from the record after any stop. Read `references/batching.md`.
+
 ## Heavy jobs: Kaggle (optional)
 
 For long or high-resolution video, voice-over, image batches or heavy tests, read `references/kaggle.md` and offer it once. Without Kaggle, continue locally.
@@ -105,6 +109,8 @@ The one address for every script in the pack.
 
 | Address | What it does |
 |---|---|
+| `scripts/checkpoint.py` | Record progress so long work can continue after a stop |
+| `scripts/video_batch.py` | Render a long video in parts and join them |
 | `scripts/kaggle_job.py` | Pack a video, voice-over, image or test job into a Kaggle notebook |
 | `scripts/capability_probe.py` | Web Master capability probe (Python 3.8+, standard library only) |
 | `../wm-animation-debugging/scripts/frame_probe.py` | Measure animation smoothness and layout stability of a page while it runs (and optionally scrolls) |
@@ -141,5 +147,6 @@ The one address for every script in the pack.
 - `references/capability-levels.md`: levels, time and effort messaging, sizing video from the benchmark.
 - `references/ai-failure-modes.md`: how AI-built sites fail (design, motion, engineering, process) and the fix for each.
 - `references/conflict-precedence.md`: what wins when sources disagree, with worked examples.
+- `references/batching.md`: splitting long work and resuming it.
 - `references/kaggle.md`: optional free compute on Kaggle, voice-over, handing files back.
 - `references/token-economy.md`: getting the most quality per token.

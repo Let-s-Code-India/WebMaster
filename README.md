@@ -1,7 +1,5 @@
 # Web Master
 
-<img src="docs/images/logo.png" alt="Web Master logo" width="160">
-
 ![WebMaster: an agent skill pack for building professional websites](docs/images/hero.png)
 
 **WebMaster is a pack of 25 specialist skills and one router for AI coding agents.** It teaches an agent to plan, design, animate, build, secure, test and launch websites and web apps, and to prove each step with measurements instead of claims.
@@ -9,6 +7,22 @@
 Web Master is also a **Claude plugin** named `web-master`: one install brings the router and all 25 specialists.
 
 The pack is written for agents (Claude and any agent that reads `SKILL.md` files) and for the developers who direct them. Everything is in English. Every skill works alone, so you can install the whole pack or just the one you need.
+
+## Video made with Web Master
+
+![A 12 second intro: the Web Master logo assembles piece by piece, then the words Design it, Build it, Measure it, Ship it appear](docs/images/hero-video.webp)
+
+This 12 second hero video is code: the scene is `docs/video/hero-scene.html`, rendered in four parts and joined. To make it again:
+
+```
+python3 skills/web-master/scripts/video_batch.py --html docs/video/hero-scene.html --duration 12 --part 3 --out out/hero
+```
+
+Ask for your own, for example: "Use Web Master to make a 12 second hero video for my site with an English voice-over." It can make animated logo intros, product and feature explainers, kinetic titles, data animations and looping backgrounds. It draws video with code, so it does not create filmed or photorealistic footage.
+
+**A Kaggle account is recommended for longer video and voice-over.** It is free, optional, and gives more CPU, memory and session time (see below).
+
+**Long jobs run in batches.** Video is rendered in parts and other work is recorded step by step. If the assistant stops, say "continue" and it picks up from the last finished piece, as long as the project folder still exists.
 
 ## Why it exists
 

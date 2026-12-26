@@ -26,7 +26,18 @@ art = load_module(os.path.join(SVG_TOOLS, "generate_art.py"), "generate_art")
 PAL = json.load(open(os.path.join(SK, "wm-color-and-themes", "assets", "palettes.json")))["palettes"]
 base = next(p for p in PAL if p["id"] == "vermilion-ink")
 D = base["dark"]
-C = {"bg": D["bg"], "panel": D["surface"], "panel2": D["surface-2"], "line": D["border"], "text": D["text"], "muted": D["text-muted"], "brand": D["brand"], "accent": D["accent"], "ink": "#14120f"}
+# colours taken from the logo
+C = {"bg": "#0b0d17", "panel": "#141829", "panel2": "#1b2036", "line": "#2c3350", "text": "#f5f6ff", "muted": "#9aa3c4", "brand": "#ffc800", "accent": "#00c8ff", "ink": "#0b0d17"}
+STRIPE = ["#e61c24", "#f89b1c", "#ffd223", "#2dbf46", "#0b84ff", "#8c33ff"]
+LOGO = open(os.path.join(ROOT, "docs", "images", "logo.svg"), encoding="utf-8").read().split(">", 1)[1].rsplit("</svg>", 1)[0]
+
+
+def logo(x, y, size):
+    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 1932 1932">{LOGO}</svg>'
+
+
+def stripe(W, H):
+    return "".join(f'<rect x="{i * W / 6}" y="{H - 10}" width="{W / 6 + 1}" height="10" fill="{c}"/>' for i, c in enumerate(STRIPE))
 
 
 def find_fonts(arg):
@@ -55,7 +66,7 @@ def font_css(fonts_dir):
 def doc(W, H, body, css):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img"><defs><style>{css}'
             '.d{font-family:"Fraunces",Georgia,serif}.s{font-family:"Instrument Sans",Arial,sans-serif}.m{font-family:"JetBrains Mono",ui-monospace,monospace}</style></defs>'
-            f'<rect width="{W}" height="{H}" fill="{C["bg"]}"/>{body}</svg>')
+            f'<rect width="{W}" height="{H}" fill="{C["bg"]}"/>{body}{stripe(W, H)}</svg>')
 
 
 def T(x, y, txt, cls="s", size=24, fill=None, weight=400, anchor="start", ls=0, mx=None):
@@ -95,11 +106,9 @@ def count_scripts():
 # ---------------------------------------------------------------- images
 def hero(css, tests):
     W, H = 1600, 640
-    b = nested_art("waves", "vermilion-ink", "dark", 7, 840, 0, 760, 640)
-    b += f'<rect x="0" y="0" width="840" height="640" fill="{C["bg"]}"/>'
-    b += f'<rect x="836" y="0" width="4" height="640" fill="{C["brand"]}"/>'
+    b = logo(900, 30, 580)
     b += T(96, 132, "AGENT SKILL PACK", "m", 22, C["brand"], 500, ls=4)
-    b += T(92, 276, "WebMaster", "d", 120, C["text"], 700, ls=-2, mx=700)
+    b += T(92, 276, "Web Master", "d", 116, C["text"], 700, ls=-2, mx=700)
     b += T(96, 356, "Build websites that look designed,", "s", 36, C["text"], 600, mx=700)
     b += T(96, 404, "run fast and ship safely.", "s", 36, C["text"], 600, mx=700)
     b += T(96, 452, "Frontend 60  /  Backend 30  /  Plan and ship 10", "m", 20, C["muted"], 400, mx=700)

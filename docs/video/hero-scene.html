@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0b0d17;color:#f5f6ff;font-family:"Segoe UI",Arial,sans-serif}
+#all{position:absolute;inset:0}svg{position:absolute;left:80px;top:100px;width:520px;height:520px;overflow:visible}
+.t{position:absolute;left:660px;white-space:nowrap}h1{top:170px;font-size:92px;margin:0;letter-spacing:-2px}
+.w{font-size:36px;font-weight:600}.by{top:560px;font-size:24px;color:#9aa3c4}
+#bar{position:absolute;left:660px;top:290px;height:8px;width:520px;transform-origin:left;background:linear-gradient(90deg,#e61c24,#f89b1c,#ffd223,#2dbf46,#0b84ff,#8c33ff)}
+</style><div id="all"><svg viewBox="0 0 1932 1932">
+<polygon points="213,531 966,100 966,531 589,748" fill="#e61c24" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="589,748 966,531 966,748 778,857" fill="#b88cff" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="778,857 966,748 966,966" fill="#ffc800" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="966,100 1719,531 1343,748 966,531" fill="#6f83b5" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="966,531 1343,748 1154,857 966,748" fill="#5e1fff" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="966,748 1154,857 966,966" fill="#6a2bff" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="1719,531 1719,1401 1343,1183 1343,748" fill="#f89b1c" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="1343,748 1343,1183 1154,1075 1154,857" fill="#1fcbee" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="1154,857 1154,1075 966,966" fill="#00c8ff" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="1719,1401 966,1835 966,1401 1343,1183" fill="#0b84ff" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="1343,1183 966,1401 966,1183 1154,1075" fill="#ffd223" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="1154,1075 966,1183 966,966" fill="#ffdf3a" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="966,1835 213,1401 589,1183 966,1401" fill="#2dbf46" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="966,1401 589,1183 778,1075 966,1183" fill="#ea1f29" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="966,1183 778,1075 966,966" fill="#2fc94d" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="213,1401 213,531 589,748 589,1183" fill="#8c33ff" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="589,1183 589,748 778,857 778,1075" fill="#ff3c9a" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+<polygon points="778,1075 778,857 966,966" fill="#ff5a5a" stroke="#000" stroke-width="50" stroke-linejoin="round"/>
+</svg><h1 class="t">Web Master</h1><div id="bar"></div>
+<div class="t w" style="top:330px;color:#ffc800">Design it.</div><div class="t w" style="top:384px;color:#00c8ff">Build it.</div>
+<div class="t w" style="top:438px;color:#2dbf46">Measure it.</div><div class="t w" style="top:492px;color:#ff3c9a">Ship it.</div>
+<div class="t by">26 skills, one plugin. By Let's Code India</div></div><script>
+const polys=[...document.querySelectorAll('polygon')], words=[...document.querySelectorAll('.w')];
+const ease=x=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3)};
+const show=(el,p,dx)=>{el.style.opacity=p;el.style.transform=`translateX(${(1-p)*dx}px)`};
+polys.forEach(p=>{p.style.transformOrigin='966px 966px'});
+window.__wmSeek=t=>{
+  polys.forEach((p,i)=>{const ring=2-(i%3), k=ease((t-0.2-ring*0.55-Math.floor(i/3)*0.09)/0.9);
+    p.style.opacity=k;p.style.transform=`scale(${1.6-0.6*k}) rotate(${(1-k)*(ring%2?-50:50)}deg)`});
+  document.querySelector('svg').style.transform=`scale(${1+0.025*Math.sin(t*Math.PI/3)})`;
+  show(document.querySelector('h1'),ease((t-2.4)/0.8),60);
+  document.getElementById('bar').style.transform=`scaleX(${ease((t-3.1)/1)})`;
+  words.forEach((w,i)=>show(w,ease((t-4.2-i*1.1)/0.7),50));
+  show(document.querySelector('.by'),ease((t-8.8)/0.8),0);
+  document.getElementById('all').style.opacity=1-ease((t-11.3)/0.7);
+};window.__wmSeek(0);
+</script>

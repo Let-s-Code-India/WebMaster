@@ -46,8 +46,10 @@ def speak():
 install()
 if CFG["scene"]:
     size = ["--width", CFG["width"], "--height", CFG["height"], "--fps", CFG["fps"]]
-    run(sys.executable, WORK / "render_video.py", "frames", "--html", WORK / "scene.html", "--out", WORK / "frames", "--duration", CFG["duration"], *size)
-    run(sys.executable, WORK / "render_video.py", "encode", "--frames", WORK / "frames", "--fps", CFG["fps"], "--out", OUT / "video", "--poster", "--webm")
+    import shutil
+    for old in pathlib.Path("/kaggle/input").glob("**/video-parts"):  # parts saved by an earlier run
+        shutil.copytree(old, OUT / "video-parts", dirs_exist_ok=True)
+    run(sys.executable, WORK / "video_batch.py", "--html", WORK / "scene.html", "--duration", CFG["duration"], "--out", OUT / "video", *size)
 if CFG["voice"]:
     speak()
     if CFG["scene"]:
@@ -74,6 +76,7 @@ def main():
     ap.add_argument("--voice-name", default="af_heart")
     ap.add_argument("--lang", default="a", help="Kokoro language code: a or b English, h Hindi")
     ap.add_argument("--script", help="any other Python task; save results in the current folder")
+    ap.add_argument("--resume-from", help="NAME/slug of an earlier run whose finished parts should be reused")
     ap.add_argument("--gpu", action="store_true", help="uses weekly GPU quota; not needed for scene rendering")
     a = ap.parse_args()
     if not (a.scene or a.voice or a.script):
@@ -85,7 +88,8 @@ def main():
         ap.error("title needs at least 5 letters or digits")
     files = {}
     for name, path in (("scene.html", a.scene), ("narration.txt", a.voice), ("task.py", a.script),
-                       ("render_video.py", RENDERER if a.scene else None)):
+                       ("render_video.py", RENDERER if a.scene else None),
+                       ("video_batch.py", HERE / "video_batch.py" if a.scene else None)):
         if path:
             p = pathlib.Path(path)
             if not p.is_file():
@@ -99,7 +103,7 @@ def main():
     (out / "job.py").write_text(JOB.replace("__CFG__", repr(cfg)).replace("__FILES__", repr(files)))
     meta = {"id": f"{a.user}/{slug}", "title": a.title, "code_file": "job.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": a.gpu, "enable_internet": True,
-            "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+            "dataset_sources": [], "competition_sources": [], "kernel_sources": [a.resume_from] if a.resume_from else []}
     if a.gpu:
         meta["machine_shape"] = "NvidiaTeslaT4"
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")

@@ -27,6 +27,8 @@ A video is a function from time to pixels. Write that function as a web page, sa
 | Photoreal or generative imagery | Needs an external model; keep a slot and say so |
 | Very small decorative motion | CSS or SVG animation (`wm-animation-foundations`) |
 
+**Longer than about 15 seconds?** Render in parts with `../web-master/scripts/video_batch.py`, which resumes after a stop; see `../web-master/references/batching.md`.
+
 **Bigger jobs.** For long or 1080p video, or an English voice-over, offer Kaggle: see `../web-master/references/kaggle.md`. Everything here also works without it.
 
 ## 2. The determinism contract
