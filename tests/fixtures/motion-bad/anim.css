@@ -1,5 +1,0 @@
-.panel { transition: all .4s ease; will-change: all; }
-.drawer { transition: width .3s, box-shadow .3s; }
-@keyframes slide { from { left: 0; margin-top: 10px; } to { left: 300px; margin-top: 0; } }
-@keyframes glow { from { filter: blur(40px); } to { filter: blur(0); } }
-.hero { height: 100vh; animation: slide 2s infinite; }

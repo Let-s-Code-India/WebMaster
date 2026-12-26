@@ -1,4 +1,0 @@
-.panel { transition: transform .3s cubic-bezier(.2,.7,.2,1), opacity .3s; }
-@keyframes rise { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
-.hero { min-height: 100svh; animation: rise .6s both; }
-@media (prefers-reduced-motion: reduce) { .hero { animation: none; } .panel { transition: opacity .2s; } }
