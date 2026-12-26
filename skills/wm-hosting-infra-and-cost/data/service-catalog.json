@@ -1,0 +1,672 @@
+{
+ "purpose": "Qualitative catalogue for SHORTLISTING only. It contains no prices on purpose. After shortlisting, open each official pricing page (verify_query), record unit prices with source_url and verified_on, then run scripts/cost_estimate.py.",
+ "last_reviewed": "2026-12",
+ "entries": [
+  {
+   "id": "cloudflare-pages-workers",
+   "name": "Cloudflare Pages / Workers",
+   "category": "hosting-static-edge",
+   "summary": "Static hosting plus edge functions on a global network.",
+   "pricing_dimensions": [
+    "requests",
+    "CPU time",
+    "build minutes",
+    "KV/D1/R2 usage if bound"
+   ],
+   "free_tier_shape": "Generous free requests per day for static assets and a daily request cap for functions; verify current caps.",
+   "watch_out": [
+    "Edge runtime is not full Node: check library compatibility",
+    "Per-request CPU limits on free plans"
+   ],
+   "best_for": "Fast global static sites and light APIs on a tight budget.",
+   "verify_query": "Cloudflare Workers pricing limits"
+  },
+  {
+   "id": "vercel",
+   "name": "Vercel",
+   "category": "hosting-static-edge",
+   "summary": "Hosting tuned for Next.js, with preview deployments and serverless/edge functions.",
+   "pricing_dimensions": [
+    "bandwidth",
+    "function invocations and duration",
+    "build minutes",
+    "seats"
+   ],
+   "free_tier_shape": "A free personal tier exists; commercial use usually requires a paid plan - read the fair-use terms.",
+   "watch_out": [
+    "Free tier is restricted to non-commercial use",
+    "Bandwidth and function overages on traffic spikes",
+    "Image optimisation is metered"
+   ],
+   "best_for": "Next.js apps with preview workflows when a paid plan is acceptable.",
+   "verify_query": "Vercel pricing hobby commercial use"
+  },
+  {
+   "id": "netlify",
+   "name": "Netlify",
+   "category": "hosting-static-edge",
+   "summary": "Static/Jamstack hosting with forms, functions and previews.",
+   "pricing_dimensions": [
+    "bandwidth",
+    "build minutes",
+    "function usage",
+    "seats"
+   ],
+   "free_tier_shape": "Free tier with usage credits or caps; the model has changed over time - verify.",
+   "watch_out": [
+    "Pricing model changes: re-read before quoting",
+    "Form and function limits"
+   ],
+   "best_for": "Static sites and simple serverless needs.",
+   "verify_query": "Netlify pricing"
+  },
+  {
+   "id": "github-pages",
+   "name": "GitHub Pages",
+   "category": "hosting-static-edge",
+   "summary": "Free static hosting from a repository.",
+   "pricing_dimensions": [
+    "none on free use; soft usage limits"
+   ],
+   "free_tier_shape": "Free for static sites; documented soft limits on size and bandwidth.",
+   "watch_out": [
+    "Static only, no server code",
+    "Not meant for commercial SaaS or heavy traffic",
+    "Public repo requirement depends on plan"
+   ],
+   "best_for": "Docs, portfolios, project sites.",
+   "verify_query": "GitHub Pages usage limits"
+  },
+  {
+   "id": "firebase-hosting",
+   "name": "Firebase Hosting",
+   "category": "hosting-static-edge",
+   "summary": "Static hosting and rewrites to Cloud Functions/Run.",
+   "pricing_dimensions": [
+    "storage",
+    "bandwidth",
+    "function usage"
+   ],
+   "free_tier_shape": "Free tier with storage and transfer allowances; verify.",
+   "watch_out": [
+    "Needs a billing account for some features",
+    "Costs rise with Cloud Functions usage"
+   ],
+   "best_for": "Sites already using Firebase services.",
+   "verify_query": "Firebase Hosting pricing"
+  },
+  {
+   "id": "cloud-run",
+   "name": "Google Cloud Run",
+   "category": "hosting-containers",
+   "summary": "Run containers on demand with scale to zero.",
+   "pricing_dimensions": [
+    "vCPU-seconds",
+    "memory-seconds",
+    "requests",
+    "egress"
+   ],
+   "free_tier_shape": "Monthly free allowances for CPU, memory and requests; verify.",
+   "watch_out": [
+    "Cold starts when scaling from zero",
+    "Egress charges",
+    "Min-instances cost money"
+   ],
+   "best_for": "Containerised APIs with spiky traffic; good fit for Mumbai-region latency.",
+   "verify_query": "Google Cloud Run pricing free tier"
+  },
+  {
+   "id": "azure-container-apps",
+   "name": "Azure Container Apps / App Service",
+   "category": "hosting-containers",
+   "summary": "Managed containers and web apps on Azure.",
+   "pricing_dimensions": [
+    "vCPU/memory time",
+    "requests",
+    "plan tier"
+   ],
+   "free_tier_shape": "Free monthly grants on some tiers; App Service plans are always-on and billed continuously.",
+   "watch_out": [
+    "Always-on plans cost even when idle",
+    "Licence/tier differences"
+   ],
+   "best_for": "Teams already on Microsoft tooling or credits.",
+   "verify_query": "Azure Container Apps pricing"
+  },
+  {
+   "id": "aws-lambda-apprunner",
+   "name": "AWS Lambda / App Runner / ECS",
+   "category": "hosting-containers",
+   "summary": "Serverless functions and managed containers on AWS.",
+   "pricing_dimensions": [
+    "invocations",
+    "GB-seconds",
+    "egress",
+    "NAT gateway hours"
+   ],
+   "free_tier_shape": "Perpetual small free allowances for some services plus time-limited credits for new accounts.",
+   "watch_out": [
+    "NAT gateways and data transfer cause surprise bills",
+    "Complex IAM"
+   ],
+   "best_for": "Teams needing the AWS ecosystem.",
+   "verify_query": "AWS Lambda pricing"
+  },
+  {
+   "id": "render",
+   "name": "Render",
+   "category": "hosting-containers",
+   "summary": "Simple web services, static sites and managed Postgres.",
+   "pricing_dimensions": [
+    "instance type per month",
+    "bandwidth",
+    "database plan"
+   ],
+   "free_tier_shape": "Free web services exist but spin down after inactivity; free databases are time-limited.",
+   "watch_out": [
+    "Free instances sleep and cold-start slowly",
+    "Free database expiry"
+   ],
+   "best_for": "Prototypes and small production apps with predictable monthly cost.",
+   "verify_query": "Render pricing free instance spin down"
+  },
+  {
+   "id": "fly-io",
+   "name": "Fly.io",
+   "category": "hosting-containers",
+   "summary": "Run containers close to users in many regions.",
+   "pricing_dimensions": [
+    "machine size and uptime",
+    "volumes",
+    "bandwidth"
+   ],
+   "free_tier_shape": "Allowances have changed repeatedly: treat as pay-as-you-go unless the pricing page says otherwise.",
+   "watch_out": [
+    "Pricing terms change",
+    "Stateful volumes are single-region"
+   ],
+   "best_for": "Latency-sensitive containers near users.",
+   "verify_query": "Fly.io pricing"
+  },
+  {
+   "id": "railway",
+   "name": "Railway",
+   "category": "hosting-containers",
+   "summary": "Developer-friendly app and database hosting billed by usage.",
+   "pricing_dimensions": [
+    "CPU/memory time",
+    "egress",
+    "volume"
+   ],
+   "free_tier_shape": "Trial credits or small monthly credit; verify the current plan structure.",
+   "watch_out": [
+    "Usage-based bills can grow with always-on services"
+   ],
+   "best_for": "Quick full-stack deployments.",
+   "verify_query": "Railway pricing"
+  },
+  {
+   "id": "hetzner-vps",
+   "name": "Hetzner / generic VPS",
+   "category": "hosting-vps",
+   "summary": "Fixed-price virtual servers you administer yourself.",
+   "pricing_dimensions": [
+    "server size per month",
+    "traffic beyond included",
+    "backups",
+    "IPv4"
+   ],
+   "free_tier_shape": "No free tier; very low fixed monthly prices for the compute you get.",
+   "watch_out": [
+    "You own patching, backups and security",
+    "Single server is a single point of failure",
+    "Regions may be far from Indian users"
+   ],
+   "best_for": "Predictable cost for steady workloads when you can operate servers.",
+   "verify_query": "Hetzner Cloud pricing"
+  },
+  {
+   "id": "digitalocean",
+   "name": "DigitalOcean (Droplets / App Platform)",
+   "category": "hosting-vps",
+   "summary": "VPS and managed app platform with simple pricing.",
+   "pricing_dimensions": [
+    "droplet size",
+    "bandwidth",
+    "managed DB plan"
+   ],
+   "free_tier_shape": "Credits for new accounts sometimes; otherwise fixed monthly plans.",
+   "watch_out": [
+    "Managed DB plans are costly relative to small VPS"
+   ],
+   "best_for": "Straightforward fixed-cost hosting with a Bangalore region available (verify).",
+   "verify_query": "DigitalOcean pricing"
+  },
+  {
+   "id": "supabase",
+   "name": "Supabase",
+   "category": "database",
+   "summary": "Postgres with auth, storage, realtime and row-level security.",
+   "pricing_dimensions": [
+    "plan per project",
+    "database size",
+    "egress",
+    "MAUs",
+    "compute add-ons"
+   ],
+   "free_tier_shape": "Free projects exist with limits; inactive free projects can be paused - verify.",
+   "watch_out": [
+    "Row-level security must be enabled and tested on every table",
+    "Service-role key must never reach the browser",
+    "Paused free projects"
+   ],
+   "best_for": "Full-stack MVPs needing Postgres plus auth quickly.",
+   "verify_query": "Supabase pricing free tier pause"
+  },
+  {
+   "id": "neon",
+   "name": "Neon",
+   "category": "database",
+   "summary": "Serverless Postgres with branching and scale to zero.",
+   "pricing_dimensions": [
+    "compute hours",
+    "storage",
+    "branches",
+    "egress"
+   ],
+   "free_tier_shape": "Free plan with compute-hour and storage limits; verify.",
+   "watch_out": [
+    "Cold start after scale-to-zero",
+    "Connection pooling needed for serverless"
+   ],
+   "best_for": "Postgres for serverless apps and preview environments.",
+   "verify_query": "Neon pricing"
+  },
+  {
+   "id": "turso-d1",
+   "name": "Turso (libSQL) / Cloudflare D1",
+   "category": "database",
+   "summary": "SQLite-compatible databases distributed at the edge.",
+   "pricing_dimensions": [
+    "rows read/written",
+    "storage",
+    "databases"
+   ],
+   "free_tier_shape": "Free tiers with row and storage allowances; verify.",
+   "watch_out": [
+    "SQLite semantics differ from Postgres",
+    "Write throughput limits"
+   ],
+   "best_for": "Read-heavy apps, edge deployments, small data sets.",
+   "verify_query": "Turso pricing; Cloudflare D1 pricing"
+  },
+  {
+   "id": "firestore",
+   "name": "Firebase Firestore",
+   "category": "database",
+   "summary": "Document database with realtime sync.",
+   "pricing_dimensions": [
+    "document reads/writes/deletes",
+    "storage",
+    "egress"
+   ],
+   "free_tier_shape": "Daily free quota for reads/writes; verify.",
+   "watch_out": [
+    "Per-operation pricing can explode with careless queries",
+    "Security rules must be written and tested"
+   ],
+   "best_for": "Realtime apps already on Firebase.",
+   "verify_query": "Firestore pricing"
+  },
+  {
+   "id": "mongodb-atlas",
+   "name": "MongoDB Atlas",
+   "category": "database",
+   "summary": "Managed MongoDB.",
+   "pricing_dimensions": [
+    "cluster tier",
+    "storage",
+    "data transfer"
+   ],
+   "free_tier_shape": "Shared free cluster with storage limit; verify.",
+   "watch_out": [
+    "Free cluster limits and idle behaviour",
+    "Schema discipline still required"
+   ],
+   "best_for": "Document-shaped data and teams experienced with MongoDB.",
+   "verify_query": "MongoDB Atlas pricing free cluster"
+  },
+  {
+   "id": "upstash",
+   "name": "Upstash (Redis / queues)",
+   "category": "database",
+   "summary": "Serverless Redis and message queues billed per request.",
+   "pricing_dimensions": [
+    "commands per day/month",
+    "storage",
+    "bandwidth"
+   ],
+   "free_tier_shape": "Free daily command allowance; verify.",
+   "watch_out": [
+    "Chatty clients burn request quota"
+   ],
+   "best_for": "Rate limiting, caching, small queues in serverless apps.",
+   "verify_query": "Upstash Redis pricing"
+  },
+  {
+   "id": "managed-cloud-sql",
+   "name": "Cloud SQL / Azure Database / RDS",
+   "category": "database",
+   "summary": "Cloud-provider managed relational databases.",
+   "pricing_dimensions": [
+    "instance size per hour",
+    "storage",
+    "backups",
+    "egress"
+   ],
+   "free_tier_shape": "Usually no free tier beyond trial credits.",
+   "watch_out": [
+    "Always-on billing even when idle",
+    "HA doubles cost"
+   ],
+   "best_for": "Production relational workloads in a single-cloud stack.",
+   "verify_query": "Cloud SQL pricing"
+  },
+  {
+   "id": "clerk",
+   "name": "Clerk",
+   "category": "auth",
+   "summary": "Hosted authentication with prebuilt UI.",
+   "pricing_dimensions": [
+    "monthly active users",
+    "add-ons (MFA, orgs)"
+   ],
+   "free_tier_shape": "Free tier up to a monthly active user count; verify.",
+   "watch_out": [
+    "Vendor lock-in on user data",
+    "Pricing steps with MAU"
+   ],
+   "best_for": "Fast, polished auth for Next.js/React apps.",
+   "verify_query": "Clerk pricing"
+  },
+  {
+   "id": "auth0",
+   "name": "Auth0",
+   "category": "auth",
+   "summary": "Enterprise-grade identity platform.",
+   "pricing_dimensions": [
+    "monthly active users",
+    "features by plan"
+   ],
+   "free_tier_shape": "Free tier with limits; paid tiers rise quickly.",
+   "watch_out": [
+    "Cost grows with B2B features such as SSO"
+   ],
+   "best_for": "Enterprise SSO and compliance needs.",
+   "verify_query": "Auth0 pricing"
+  },
+  {
+   "id": "firebase-auth",
+   "name": "Firebase Auth / Supabase Auth",
+   "category": "auth",
+   "summary": "Bundled auth with backend platform.",
+   "pricing_dimensions": [
+    "MAU",
+    "SMS verification volume"
+   ],
+   "free_tier_shape": "Generous free tiers for email/social; phone OTP is metered per SMS.",
+   "watch_out": [
+    "SMS OTP costs and, in India, DLT sender registration requirements - verify"
+   ],
+   "best_for": "Apps already on these backends.",
+   "verify_query": "Firebase Authentication pricing phone SMS"
+  },
+  {
+   "id": "authjs-lucia",
+   "name": "Auth.js / self-hosted auth",
+   "category": "auth",
+   "summary": "Library-based auth you run yourself.",
+   "pricing_dimensions": [
+    "your hosting only"
+   ],
+   "free_tier_shape": "Free software; you pay for infrastructure and engineering time.",
+   "watch_out": [
+    "Security burden is yours: sessions, resets, rate limits"
+   ],
+   "best_for": "Teams wanting control and no per-user fees.",
+   "verify_query": "Auth.js docs"
+  },
+  {
+   "id": "cloudflare-r2",
+   "name": "Cloudflare R2",
+   "category": "object-storage",
+   "summary": "S3-compatible object storage marketed with no egress fees.",
+   "pricing_dimensions": [
+    "storage GB-month",
+    "operations (Class A/B)"
+   ],
+   "free_tier_shape": "Monthly free storage and operations; verify.",
+   "watch_out": [
+    "Operations still cost",
+    "Egress terms: re-verify"
+   ],
+   "best_for": "Media and user uploads served via CDN.",
+   "verify_query": "Cloudflare R2 pricing"
+  },
+  {
+   "id": "s3-gcs",
+   "name": "AWS S3 / Google Cloud Storage",
+   "category": "object-storage",
+   "summary": "Hyperscaler object storage.",
+   "pricing_dimensions": [
+    "storage GB-month",
+    "requests",
+    "egress"
+   ],
+   "free_tier_shape": "Small free allowances for new accounts.",
+   "watch_out": [
+    "Egress fees dominate for media delivery"
+   ],
+   "best_for": "When the rest of the stack lives on the same cloud.",
+   "verify_query": "S3 pricing; Cloud Storage pricing"
+  },
+  {
+   "id": "backblaze-bunny",
+   "name": "Backblaze B2 / Bunny.net",
+   "category": "object-storage",
+   "summary": "Low-cost storage and CDN.",
+   "pricing_dimensions": [
+    "storage",
+    "bandwidth"
+   ],
+   "free_tier_shape": "No/limited free tier; low per-GB prices.",
+   "watch_out": [
+    "Check CDN regions for India"
+   ],
+   "best_for": "Large media libraries on a budget.",
+   "verify_query": "Backblaze B2 pricing; Bunny.net pricing"
+  },
+  {
+   "id": "resend-postmark-ses",
+   "name": "Resend / Postmark / Amazon SES",
+   "category": "email",
+   "summary": "Transactional email delivery.",
+   "pricing_dimensions": [
+    "emails per month",
+    "dedicated IPs",
+    "inbound"
+   ],
+   "free_tier_shape": "Small free monthly volume on some; SES is very cheap but requires production-access setup.",
+   "watch_out": [
+    "SPF, DKIM, DMARC must be configured",
+    "Shared IP reputation"
+   ],
+   "best_for": "Receipts, resets, notifications.",
+   "verify_query": "Resend pricing; Postmark pricing; Amazon SES pricing"
+  },
+  {
+   "id": "stripe",
+   "name": "Stripe",
+   "category": "payments",
+   "summary": "Global payments platform.",
+   "pricing_dimensions": [
+    "percentage + fixed fee per transaction",
+    "currency conversion",
+    "disputes",
+    "tax tools"
+   ],
+   "free_tier_shape": "No monthly fee for basic use; per-transaction fees.",
+   "watch_out": [
+    "Availability and onboarding rules for India-based businesses - verify",
+    "Webhook handling must be idempotent"
+   ],
+   "best_for": "International card payments and subscriptions.",
+   "verify_query": "Stripe pricing India"
+  },
+  {
+   "id": "razorpay-cashfree-payu",
+   "name": "Razorpay / Cashfree / PayU",
+   "category": "payments",
+   "summary": "India-focused payment gateways with UPI, cards, netbanking, wallets.",
+   "pricing_dimensions": [
+    "percentage per transaction by method",
+    "settlement timing",
+    "international payments surcharge"
+   ],
+   "free_tier_shape": "No upfront fee for standard plans typically; per-transaction fees.",
+   "watch_out": [
+    "GST on gateway fees",
+    "KYC and settlement delays",
+    "UPI MDR rules - verify current"
+   ],
+   "best_for": "Indian customers paying in INR via UPI.",
+   "verify_query": "Razorpay pricing; Cashfree pricing"
+  },
+  {
+   "id": "algolia-meili-pagefind",
+   "name": "Algolia / Meilisearch / Typesense / Pagefind",
+   "category": "search",
+   "summary": "Hosted or self-hosted search.",
+   "pricing_dimensions": [
+    "records",
+    "search requests",
+    "hosting"
+   ],
+   "free_tier_shape": "Pagefind is a static, free build step; hosted services meter records/requests.",
+   "watch_out": [
+    "Hosted search bills by request volume"
+   ],
+   "best_for": "Docs and catalogue search.",
+   "verify_query": "Algolia pricing; Meilisearch Cloud pricing"
+  },
+  {
+   "id": "analytics",
+   "name": "Plausible / Umami / PostHog / GA4",
+   "category": "analytics",
+   "summary": "Web and product analytics.",
+   "pricing_dimensions": [
+    "events per month",
+    "retention",
+    "seats"
+   ],
+   "free_tier_shape": "Self-hosting is free (you pay infra); hosted plans bill by events; GA4 is free but consent-heavy.",
+   "watch_out": [
+    "Consent banners needed for cookie-based tools",
+    "Event volume surprises"
+   ],
+   "best_for": "Privacy-friendly traffic stats or product analytics.",
+   "verify_query": "Plausible pricing; PostHog pricing"
+  },
+  {
+   "id": "sentry-observability",
+   "name": "Sentry / Better Stack / Grafana Cloud",
+   "category": "observability",
+   "summary": "Error tracking, logs and uptime monitoring.",
+   "pricing_dimensions": [
+    "events",
+    "log volume",
+    "retention"
+   ],
+   "free_tier_shape": "Free developer tiers with quotas.",
+   "watch_out": [
+    "Log volume costs; scrub PII"
+   ],
+   "best_for": "Production error visibility.",
+   "verify_query": "Sentry pricing"
+  },
+  {
+   "id": "kaggle",
+   "name": "Kaggle Notebooks",
+   "category": "ai-compute",
+   "summary": "Free notebook environment with GPU and TPU accelerators under a weekly quota.",
+   "pricing_dimensions": [
+    "free weekly accelerator hours",
+    "session length limits"
+   ],
+   "free_tier_shape": "Free; quota, session duration and accelerator types change - verify on the Kaggle site.",
+   "watch_out": [
+    "Not a production host: sessions end and quotas reset",
+    "Internet access is a per-notebook setting",
+    "Read the terms before exposing any service"
+   ],
+   "best_for": "Training and fine-tuning experiments, data work, free inference benchmarking.",
+   "verify_query": "Kaggle notebooks GPU TPU quota hours"
+  },
+  {
+   "id": "colab",
+   "name": "Google Colab",
+   "category": "ai-compute",
+   "summary": "Hosted notebooks with optional GPUs/TPUs.",
+   "pricing_dimensions": [
+    "free tier (no guarantees)",
+    "paid compute units / subscription"
+   ],
+   "free_tier_shape": "Free tier with no guaranteed resources and idle disconnects; paid plans use compute units - verify.",
+   "watch_out": [
+    "Disconnects lose state: checkpoint often",
+    "Not for serving public endpoints",
+    "Terms restrict certain workloads"
+   ],
+   "best_for": "Prototyping models and short training runs.",
+   "verify_query": "Google Colab pricing compute units"
+  },
+  {
+   "id": "gpu-clouds",
+   "name": "Modal / RunPod / Replicate / Hugging Face Spaces",
+   "category": "ai-compute",
+   "summary": "Pay-per-use GPU inference and jobs.",
+   "pricing_dimensions": [
+    "GPU-seconds or hours",
+    "storage",
+    "egress"
+   ],
+   "free_tier_shape": "Some offer starter credits or small free tiers; verify.",
+   "watch_out": [
+    "Cold starts",
+    "Idle billing on always-on pods"
+   ],
+   "best_for": "Serving custom models without owning GPUs.",
+   "verify_query": "Modal pricing; RunPod pricing"
+  },
+  {
+   "id": "llm-apis",
+   "name": "Hosted LLM APIs (Anthropic, OpenAI, Google Gemini, Azure, Vertex AI, Bedrock)",
+   "category": "ai-api",
+   "summary": "Per-token pricing for hosted models.",
+   "pricing_dimensions": [
+    "input tokens",
+    "output tokens",
+    "cached tokens",
+    "batch discounts",
+    "rate limits"
+   ],
+   "free_tier_shape": "Free tiers or credits vary by provider.",
+   "watch_out": [
+    "Set hard spend caps and per-user rate limits",
+    "Prompt-injection and cost-abuse risk on public endpoints"
+   ],
+   "best_for": "Adding AI features without hosting models.",
+   "verify_query": "Anthropic API pricing; Gemini API pricing; OpenAI API pricing"
+  }
+ ]
+}

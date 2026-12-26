@@ -1,8 +1,12 @@
-# WebMaster
+# Web Master
+
+<img src="docs/images/logo.png" alt="Web Master logo" width="160">
 
 ![WebMaster: an agent skill pack for building professional websites](docs/images/hero.png)
 
 **WebMaster is a pack of 25 specialist skills and one router for AI coding agents.** It teaches an agent to plan, design, animate, build, secure, test and launch websites and web apps, and to prove each step with measurements instead of claims.
+
+Web Master is also a **Claude plugin** named `web-master`: one install brings the router and all 25 specialists.
 
 The pack is written for agents (Claude and any agent that reads `SKILL.md` files) and for the developers who direct them. Everything is in English. Every skill works alone, so you can install the whole pack or just the one you need.
 
@@ -87,18 +91,31 @@ All images in this README were produced with the pack's own pipeline (`tools/bui
 
 ## Install
 
-Get the pack: `git clone https://github.com/Let-s-Code-India/WebMaster.git`
+### Claude app (web, desktop and phone)
 
-**Claude (web or desktop app).** Build upload-ready zips with `python3 tools/package.py` (creates `dist/skills/<skill>.zip`, each with the skill folder at the zip root), then upload the zips you want in the app's skills settings and enable them. Menu names change between app versions; check the current help article for custom skills. Upload `web-master` plus the specialists you want, or only a single specialist.
+1. Open [claude.ai/plugins](https://claude.ai/plugins) in a browser or the desktop app.
+2. Select **Add**, then **Add marketplace**, enter `Let-s-Code-India/WebMaster`, and add **Web Master**.
+   Alternatively select **Add**, then **Upload plugin**, and choose the plugin zip, which `python3 tools/package.py --plugin` builds.
+3. Start a new chat and say what you want to build.
 
-**Claude Code.** Copy the skill folders you want into `~/.claude/skills/` (personal) or `.claude/skills/` in a project (shared with the team):
+A plugin added to your account also works in chats in the mobile apps. The iPhone app can add plugins itself (Settings, then Plugins). The Android app has no plugins page, so add it once from a browser. Turn on code execution so the measuring scripts can run; without it the skills still guide the work but nothing is measured. Menu names change between app versions.
+
+### Claude Code
+
+Type these inside Claude Code:
 
 ```
-cp -r skills/* ~/.claude/skills/            # everything
-cp -r skills/wm-color-and-themes ~/.claude/skills/   # just one
+/plugin marketplace add Let-s-Code-India/WebMaster
+/plugin install web-master@lets-code-india
 ```
 
-**Other agents.** The skills follow the open Agent Skills format (a folder with a `SKILL.md` that has `name` and `description` front matter, plus optional `references/`, `scripts/`, `assets/`). Place the folders where your agent loads skills, or point the agent at the `SKILL.md` you need. Scripts are plain Python 3 and Node and run in any agent that can execute commands.
+### Single skills and other agents
+
+The skills follow the open Agent Skills format. Copy the folders you want into the place your agent loads skills from (for Claude Code, `~/.claude/skills/`), or run `python3 tools/package.py` to build one upload zip per skill. Skills point to each other with `../`, so copy the whole pack if you want the hand-offs to work.
+
+```
+cp -r skills/* ~/.claude/skills/
+```
 
 ## Use it
 
@@ -111,6 +128,25 @@ Use wm-animation-debugging: the hero flashes on load and janks on scroll.
 Use wm-hosting-infra-and-cost to compare hosting for 30,000 monthly visitors and give sourced prices.
 Use wm-legal-and-launch to run the release gate and tell me what blocks launch.
 ```
+
+## Optional: Kaggle for bigger jobs
+
+Web Master works without Kaggle. With a free, phone-verified Kaggle account it can also render longer video, add a voice-over (Kokoro-82M) and run heavier image or test jobs. Add the official connector yourself (address `https://www.kaggle.com/mcp`); the plugin does not bundle it. Details are in the `web-master` skill, under references.
+
+## What the plugin runs, sends and fetches
+
+The plugin has no hooks, no MCP servers, no background processes and no telemetry. Nothing runs at install time. Scripts run only when the agent calls them during your task, and they work on the files of your project. No script reads a password or token from your machine.
+
+- `verify_deps.py` sends package names to the npm registry and its download-count service.
+- `pin_actions.py` looks up GitHub Action versions on GitHub, without signing in.
+- `headers_check.py` requests the web address you give it.
+- `page_audit.py`, `frame_probe.py`, `viewport_shots.py` and `play_check.py` open the address or file you give them in a local browser. A page opened this way can make its own requests.
+- Rendering scripts use a local browser and ffmpeg.
+- `kaggle_job.py` only writes files. If you then run the job on Kaggle, your scene, narration and task script are sent to your own Kaggle account, and the job downloads its packages and voice model there.
+- Some skills ask the agent to check current prices, limits or documentation with its own web tools.
+- Templates become part of your project. For example, the form handler sends mail through the provider you configure.
+
+The `tests` folder contains deliberately broken sample projects for testing the checkers. The skills never use them.
 
 ## Tooling
 
@@ -139,15 +175,20 @@ Node helper modules (tested) cover API errors and cursors, auth primitives, comm
 ## Repository layout
 
 ```
+.claude-plugin/plugin.json       makes this repository a Claude plugin
+.claude-plugin/marketplace.json  lets people add this repository as a marketplace
 skills/<skill>/SKILL.md          instructions the agent reads first
 skills/<skill>/references/       deeper material, loaded when needed
 skills/<skill>/scripts/          measuring and generating tools
 skills/<skill>/assets/, data/    templates, palettes, catalogues
 tools/validate.py                checks every skill against the format and repo rules
-tools/package.py                 builds per-skill upload zips
-tools/build_readme_images.py     regenerates the images in docs/images
+tools/check_paths.py             checks every file address inside the skills
+tools/package.py                 builds upload zips (--plugin for the whole plugin)
+tools/build_readme_images.py     regenerates the README images
 tests/run_tests.py               end-to-end tests for scripts, recipes and helpers
 ```
+
+Inside a skill, a file address starts from that skill's folder, and another skill is written `../<skill-name>/...`.
 
 ## Quality and verification
 
@@ -155,6 +196,7 @@ Run the checks yourself:
 
 ```
 python3 tools/validate.py     # format and repository rules for all 26 skills
+python3 tools/check_paths.py  # every file address in the skills points at a real file
 python3 tests/run_tests.py    # script, recipe and helper tests (some need Playwright, ffmpeg, npm, network)
 ```
 
@@ -167,8 +209,12 @@ What is not verified and stays your responsibility: behaviour inside every agent
 1. Keep each `SKILL.md` under 500 lines and the front matter limited to `name` and `description`; put depth in `references/`.
 2. Pair every prohibition with a replacement and every claim with a way to check it.
 3. Add or update a test with every script or recipe you change.
-4. Run `python3 tools/validate.py` and `python3 tests/run_tests.py` before opening a pull request.
+4. Run `python3 tools/validate.py`, `python3 tools/check_paths.py` and `python3 tests/run_tests.py` before opening a pull request.
 5. Do not add prices, quotas or legal rules as facts; add a method to verify them.
+
+## Releasing a new version
+
+Run the three checks above, raise `version` in `.claude-plugin/plugin.json`, then push. People who installed the plugin get updates by version number.
 
 ## License
 

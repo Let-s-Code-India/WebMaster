@@ -1,0 +1,12 @@
+{
+  "name": "lets-code-india",
+  "description": "Skills and plugins published by Let's Code India.",
+  "owner": { "name": "Let's Code India", "url": "https://github.com/Let-s-Code-India" },
+  "plugins": [
+    {
+      "name": "web-master",
+      "source": "./",
+      "description": "25 specialist skills and a router for professional websites and web apps."
+    }
+  ]
+}

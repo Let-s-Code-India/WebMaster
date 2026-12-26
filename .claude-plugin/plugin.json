@@ -1,0 +1,11 @@
+{
+  "name": "web-master",
+  "displayName": "Web Master",
+  "version": "1.0.0",
+  "description": "25 specialist skills and a router that plan, design, animate, build, secure, test and launch websites and web apps, with scripts that measure the result.",
+  "author": { "name": "Let's Code India", "url": "https://github.com/Let-s-Code-India" },
+  "homepage": "https://github.com/Let-s-Code-India/WebMaster",
+  "repository": "https://github.com/Let-s-Code-India/WebMaster",
+  "license": "MIT",
+  "keywords": ["website", "web-design", "frontend", "animation", "accessibility", "seo", "security"]
+}

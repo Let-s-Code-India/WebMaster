@@ -1,0 +1,14 @@
+{
+  "project": "EXAMPLE ONLY - numbers are placeholders, not real prices",
+  "currency": "USD",
+  "scenarios": {"low": 0.5, "expected": 1.0, "high": 3.0},
+  "fx": {"USD_INR": 0, "verified_on": null, "source": "look up the current rate from a bank or RBI reference"},
+  "items": [
+    {"service": "Static hosting + CDN", "dimension": "bandwidth", "unit": "GB", "quantity": 120, "free_allowance": 100, "unit_price": 0.10,
+     "overage_behavior": "bills or throttles - read the plan", "source_url": "", "verified_on": null, "usage_based": true},
+    {"service": "Managed Postgres", "dimension": "plan", "unit": "month", "quantity": 1, "free_allowance": 0, "unit_price": 25,
+     "source_url": "https://example.invalid/pricing", "verified_on": "2020-01-01", "usage_based": false},
+    {"service": "Domain", "dimension": "registration", "unit": "year", "quantity": 1, "free_allowance": 0, "unit_price": 12,
+     "billing": "annual", "source_url": "https://example.invalid/domains", "verified_on": null, "usage_based": false}
+  ]
+}

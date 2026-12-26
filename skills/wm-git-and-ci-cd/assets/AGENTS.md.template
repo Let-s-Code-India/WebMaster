@@ -1,0 +1,25 @@
+# Project instructions for coding agents
+
+## What this project is
+<one paragraph: product, audience, primary action>
+
+## Commands
+- Install: `npm ci`
+- Dev: `npm run dev`
+- Build: `npm run build`
+- Test: `npm test`   Lint/typecheck: `npm run lint` / `npm run typecheck`
+- Release gate: `python3 tools/ship_check.py .` (first copy `../wm-legal-and-launch/scripts/ship_check.py` from the wm-legal-and-launch skill into `tools/`)
+
+## Conventions
+- Design tokens live in `src/styles/tokens.css` (generated from the chosen palette); never hard-code colours or fonts in components.
+- Structure: `src/features/<feature>` owns its UI and data; `src/components` holds shared primitives; no cross-feature imports.
+- Motion: transform and opacity only; honour `prefers-reduced-motion`.
+- Content: real copy only; unknown facts are marked `[[REAL: ...]]` slots, never invented.
+
+## Boundaries
+- Do not commit secrets or `.env` files; do not add dependencies without verifying them (`../wm-frontend-architecture/scripts/verify_deps.py`).
+- Do not weaken tests or security checks to make a build pass.
+- Ask before changing payment, auth or data-model code.
+
+## Definition of done
+Build, tests and scripts pass; responsive and accessibility checks run; `RELEASE_REPORT.md` is not BLOCKED; remaining manual checks listed.
