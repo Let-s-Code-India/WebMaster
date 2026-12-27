@@ -10,19 +10,17 @@ The pack is written for agents (Claude and any agent that reads `SKILL.md` files
 
 ## Video made with Web Master
 
-![A 12 second intro: the Web Master logo assembles piece by piece, then the words Design it, Build it, Measure it, Ship it appear](docs/images/hero-video.webp)
+[![Watch the Web Master launch video](docs/images/hero-video.webp)](webmaster.mp4)
 
-This 12 second hero video is code: the scene is `docs/video/hero-scene.html`, rendered in four parts and joined. To make it again:
+**[Watch the full video with voice-over](webmaster.mp4)**
 
-```
-python3 skills/web-master/scripts/video_batch.py --html docs/video/hero-scene.html --duration 12 --part 3 --out out/hero
-```
+The animation is code and the English voice-over is Kokoro-82M, rendered on Kaggle with Web Master. To make your own, ask: "Use Web Master to make a 60 second video about my project, with an English voice-over."
 
-Ask for your own, for example: "Use Web Master to make a 12 second hero video for my site with an English voice-over." It can make animated logo intros, product and feature explainers, kinetic titles, data animations and looping backgrounds. It draws video with code, so it does not create filmed or photorealistic footage.
+It can make logo intros, product explainers, animated titles, data animations and looping backgrounds. It does not create filmed or photorealistic footage.
 
-**A Kaggle account is recommended for longer video and voice-over.** It is free, optional, and gives more CPU, memory and session time (see below).
+**A Kaggle account is recommended for longer video and voice-over.** It is free and optional (see below).
 
-**Long jobs run in batches.** Video is rendered in parts and other work is recorded step by step. If the assistant stops, say "continue" and it picks up from the last finished piece, as long as the project folder still exists.
+**Long jobs run in batches.** If the assistant stops, say "continue" and it picks up from the last finished piece, as long as the project folder still exists.
 
 ## Why it exists
 
